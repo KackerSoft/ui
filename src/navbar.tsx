@@ -3,7 +3,13 @@ import { cn } from "./helpers";
 import { usePath } from "./router/router";
 
 export interface NavBarProps {
-  links: { name: string; href: string; icon: React.ReactNode }[];
+  links: {
+    name: string;
+    href: string;
+    icon: React.ReactNode;
+    iconStyle?: string;
+    iconStyleSelected?: string;
+  }[];
   className?: string;
 }
 
@@ -43,15 +49,17 @@ export default function NavBar(props: NavBarProps): React.JSX.Element {
             <div className="relative flex items-center justify-center leading-none">
               <i
                 className={cn(
-                  "fas absolute transition duration-500 opacity-0 scale-50",
+                  link.iconStyleSelected || "fas",
                   "fa-" + link.icon,
+                  "absolute left-0 transition duration-500 opacity-0 scale-50",
                   path === link.href && "opacity-100 scale-100",
                 )}
               />
               <i
                 className={cn(
-                  "far duration-500",
+                  link.iconStyle || "far",
                   "fa-" + link.icon,
+                  "duration-500 absolute transition",
                   path === link.href && "opacity-0 scale-50",
                 )}
               />
