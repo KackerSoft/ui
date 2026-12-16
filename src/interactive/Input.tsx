@@ -78,7 +78,7 @@ export default function Input(props: InputProps) {
           {!!placeholder && (
             <div
               className={twMerge(
-                "absolute top-2.75 flex items-center justify-center left-3 opacity-60 transition-all",
+                "absolute top-2.75 flex items-center justify-center left-3 opacity-60 transition-all pointer-events-none",
                 isActive && "top-1.5 text-[10px]",
                 inputIsActive && "opacity-100 text-accent-500",
                 error && "opacity-100 text-red-500",

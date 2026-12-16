@@ -40,9 +40,30 @@ export function Drawer(props: DrawerProps) {
 
   useEffect(() => {
     if (open) {
-      registerBackHandler(drawerId, () => {
+      let closed = false;
+      const close = () => {
+        if (closed) return;
+        closed = true;
         setOpen(false);
-      });
+      };
+      registerBackHandler(drawerId, close);
+
+      let previousHash = window.location.hash;
+      const onPopState = (event: PopStateEvent) => {
+        const hash = window.location.hash;
+        if (
+          previousHash === `#${drawerId}` &&
+          hash !== previousHash &&
+          !["push", "replace", "componentStateChange"].includes(
+            event.state?.navigationType,
+          )
+        ) {
+          close();
+        }
+        previousHash = hash;
+      };
+      window.addEventListener("popstate", onPopState);
+      return () => window.removeEventListener("popstate", onPopState);
     }
   }, [open]);
 
